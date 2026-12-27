@@ -1,6 +1,5 @@
 # AI Resume & Job Matching Platform
 
-A production-style starter project implementing resume analysis, ATS scoring, skill extraction, job matching, skill-gap recommendations, applications, JWT authentication, PostgreSQL persistence, MongoDB-ready architecture, Docker and AWS deployment structure.
 
 ## Stack
 - Frontend: Next.js, TypeScript, React
