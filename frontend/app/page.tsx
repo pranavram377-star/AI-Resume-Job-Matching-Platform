@@ -1,0 +1,8 @@
+'use client';
+import {useState} from 'react';
+const API=process.env.NEXT_PUBLIC_API_URL||'http://localhost:8000';
+export default function Home(){
+ const [file,setFile]=useState<File|null>(null); const [result,setResult]=useState<any>(null); const [loading,setLoading]=useState(false);
+ async function upload(){if(!file)return;setLoading(true);const token=localStorage.getItem('token');const fd=new FormData();fd.append('file',file);const r=await fetch(`${API}/resumes/upload`,{method:'POST',headers:{Authorization:`Bearer ${token}`},body:fd});setResult(await r.json());setLoading(false)}
+ return <main style={{fontFamily:'Arial',padding:40,maxWidth:1100,margin:'auto'}}><h1>AI Resume & Job Matching Platform</h1><p>Analyze your resume, extract skills and calculate an ATS-oriented score.</p><section style={{border:'1px solid #ddd',padding:24,borderRadius:16,marginTop:24}}><h2>Resume Analyzer</h2><input type="file" accept=".pdf,.docx,.txt" onChange={e=>setFile(e.target.files?.[0]||null)}/><button onClick={upload} disabled={!file||loading} style={{marginLeft:12,padding:'10px 18px'}}>{loading?'Analyzing...':'Analyze Resume'}</button></section>{result&&<section style={{marginTop:24,border:'1px solid #ddd',padding:24,borderRadius:16}}><h2>Analysis Result</h2><h3>ATS Score: {result.ats_score}/100</h3><p><b>Extracted Skills:</b> {result.skills?.join(', ')}</p></section>}<section style={{marginTop:24}}><h2>Core Modules</h2><ul><li>JWT authentication & role-based access</li><li>Resume PDF/DOCX parsing</li><li>Skill extraction and ATS scoring</li><li>Job matching and skill-gap analysis</li><li>Application tracking APIs</li><li>PostgreSQL + MongoDB-ready architecture</li><li>Docker + AWS deployment-ready setup</li></ul></section></main>
+}
